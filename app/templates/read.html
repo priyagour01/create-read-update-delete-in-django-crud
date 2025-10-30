@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Students</title>
+</head>
+<body>
+    <h1>All Student (Read Data) </h1>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Contact</th>
+            <th>Course</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.age }}</td>
+            <td>{{ s.contact }}</td>
+            <td>{{ s.course }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" cellpadding="10">No Student Found</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br> <br>
+    <a href="{% url 'create_student' %}">Go Back Create</a>
+    
+</body>
+</html>
